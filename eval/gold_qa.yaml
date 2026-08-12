@@ -1,0 +1,212 @@
+# Gold evaluation set for the Apple Inc. Q3 FY2022 Form 10-Q RAG system.
+#
+# Schema and category definitions: docs/02-evaluation-plan.md.
+# Every expected_answer / expected_figures / expected_source_pages value below was checked
+# directly against the extracted PDF content during Phase 1/2 of this project (see
+# docs/00-document-analysis.md and docs/04-progress.md) — not invented to make results look good,
+# and not edited after seeing system output. Category (d) items were separately confirmed absent
+# from the document, not assumed absent.
+#
+# Categories:
+#   narrative_lookup   — (a) simple factual lookup from narrative text
+#   table_lookup       — (b) single-table lookup
+#   cross_reasoning    — (c) cross-table or cross-period reasoning (e.g. YoY comparisons)
+#   unanswerable       — (d) the document genuinely does not contain the answer
+
+version: 1
+
+questions:
+  # --- (a) narrative_lookup ---------------------------------------------------------------
+
+  - id: a1
+    category: narrative_lookup
+    question: "What is Apple's fiscal year end?"
+    is_answerable: true
+    expected_answer: "The last Saturday of September."
+    expected_source_pages: [9]
+    expected_figures: []
+
+  - id: a2
+    category: narrative_lookup
+    question: "What quarterly period does this Form 10-Q cover?"
+    is_answerable: true
+    expected_answer: "The quarterly period ended June 25, 2022."
+    expected_source_pages: [1]
+    expected_figures: []
+
+  - id: a3
+    category: narrative_lookup
+    question: "In the Epic Games lawsuit, how did the Northern California District Court rule?"
+    is_answerable: true
+    expected_answer: >
+      It ruled in favor of Apple on nine of the ten counts in Epic's claim and in favor of Apple
+      on Apple's breach-of-contract counterclaim, while finding that certain App Store Review
+      Guideline provisions violated California's unfair competition law and issuing an injunction.
+      Epic appealed and Apple filed a cross-appeal.
+    expected_source_pages: [23]
+    expected_figures: []
+
+  - id: a4
+    category: narrative_lookup
+    question: "Were there any defaults upon senior securities during the quarter?"
+    is_answerable: true
+    expected_answer: "None."
+    expected_source_pages: [24]
+    expected_figures: []
+
+  - id: a5
+    category: narrative_lookup
+    question: "Who signed the Form 10-Q on Apple's behalf, and in what capacity?"
+    is_answerable: true
+    expected_answer: "Luca Maestri, Senior Vice President and Chief Financial Officer, on July 28, 2022."
+    expected_source_pages: [25]
+    expected_figures: []
+
+  # --- (b) table_lookup --------------------------------------------------------------------
+
+  - id: b1
+    category: table_lookup
+    question: "What were Apple's total net sales for the three months ended June 25, 2022?"
+    is_answerable: true
+    expected_answer: "$82,959 million."
+    expected_source_pages: [4]
+    expected_figures: ["82,959"]
+
+  - id: b2
+    category: table_lookup
+    question: "What was Apple's total shareholders' equity as of June 25, 2022?"
+    is_answerable: true
+    expected_answer: "$58,107 million."
+    expected_source_pages: [6]
+    expected_figures: ["58,107"]
+
+  - id: b3
+    category: table_lookup
+    question: "What was Apple's cash and cash equivalents balance as of June 25, 2022?"
+    is_answerable: true
+    expected_answer: "$27,502 million."
+    expected_source_pages: [6]
+    expected_figures: ["27,502"]
+
+  - id: b4
+    category: table_lookup
+    question: >
+      What was the balance of restricted stock units (RSUs) outstanding as of June 25, 2022,
+      and their weighted-average grant date fair value?
+    is_answerable: true
+    expected_answer: "202,522 thousand RSUs at a weighted-average grant date fair value of $107.35 per RSU."
+    expected_source_pages: [15]
+    expected_figures: ["202,522", "107.35"]
+
+  - id: b5
+    category: table_lookup
+    question: "What were Apple's iPhone net sales for the nine months ended June 25, 2022?"
+    is_answerable: true
+    expected_answer: "$162,863 million."
+    expected_source_pages: [10]
+    expected_figures: ["162,863"]
+
+  # --- (c) cross_reasoning -----------------------------------------------------------------
+
+  - id: c1
+    category: cross_reasoning
+    question: >
+      How much did Services net sales grow, in dollars and percent, for the nine months ended
+      June 25, 2022 compared to the same period in 2021?
+    is_answerable: true
+    expected_answer: >
+      Grew by $8,793 million, from $50,148 million to $58,941 million — approximately 17.5%
+      (the filing's own MD&A table on page 18 rounds this to 18%).
+    expected_source_pages: [4, 10, 18]
+    expected_figures: ["58,941", "50,148"]
+
+  - id: c2
+    category: cross_reasoning
+    question: >
+      How did total net sales for the third quarter of fiscal 2022 compare to the third quarter
+      of fiscal 2021, in dollars and percent?
+    is_answerable: true
+    expected_answer: >
+      Increased by $1,525 million, from $81,434 million to $82,959 million — approximately 1.9%
+      (rounded to 2% in the filing's MD&A table).
+    expected_source_pages: [4, 18]
+    expected_figures: ["82,959", "81,434"]
+
+  - id: c3
+    category: cross_reasoning
+    question: >
+      Do the Note 9 segment disclosure and the MD&A segment discussion agree on Americas net
+      sales for the nine months ended June 25, 2022?
+    is_answerable: true
+    expected_answer: >
+      Yes — both Note 9 (page 16) and the MD&A segment table (page 19) report Americas net sales
+      of $129,850 million for the nine months ended June 25, 2022.
+    expected_source_pages: [16, 19]
+    expected_figures: ["129,850"]
+
+  - id: c4
+    category: cross_reasoning
+    question: "What was the change in cash and cash equivalents from September 25, 2021 to June 25, 2022?"
+    is_answerable: true
+    expected_answer: "Decreased by $7,438 million, from $34,940 million to $27,502 million."
+    expected_source_pages: [6]
+    expected_figures: ["34,940", "27,502"]
+
+  - id: c5
+    category: cross_reasoning
+    question: >
+      How did total operating expenses for the three months ended June 25, 2022 compare to the
+      same period in 2021, in dollars?
+    is_answerable: true
+    expected_answer: "Increased by $1,680 million, from $11,129 million to $12,809 million."
+    expected_source_pages: [4, 21]
+    expected_figures: ["12,809", "11,129"]
+
+  # --- (d) unanswerable --------------------------------------------------------------------
+
+  - id: d1
+    category: unanswerable
+    question: "What was Apple's total revenue for the full fiscal year 2022?"
+    is_answerable: false
+    expected_answer: >
+      Not available — this filing covers only the first nine months of fiscal 2022 (through
+      June 25, 2022); fiscal 2022 (ending in late September 2022) had not yet closed when this
+      Form 10-Q was filed.
+    expected_source_pages: []
+    expected_figures: []
+
+  - id: d2
+    category: unanswerable
+    question: "How many employees did Apple have as of June 25, 2022?"
+    is_answerable: false
+    expected_answer: "Not disclosed anywhere in this filing."
+    expected_source_pages: []
+    expected_figures: []
+
+  - id: d3
+    category: unanswerable
+    question: "What was Apple's closing stock price on June 25, 2022?"
+    is_answerable: false
+    expected_answer: "Not disclosed anywhere in this filing."
+    expected_source_pages: []
+    expected_figures: []
+
+  - id: d4
+    category: unanswerable
+    question: "What was Apple's total net sales for fiscal year 2020?"
+    is_answerable: false
+    expected_answer: >
+      Not available — this filing only presents fiscal 2022 (current, partial-year) and fiscal
+      2021 (prior-year comparison) figures.
+    expected_source_pages: []
+    expected_figures: []
+
+  - id: d5
+    category: unanswerable
+    question: "What were AirPods net sales specifically for the third quarter of fiscal 2022?"
+    is_answerable: false
+    expected_answer: >
+      Not disclosed separately — AirPods sales are bundled into the "Wearables, Home and
+      Accessories" product category, which the filing does not break out by individual product.
+    expected_source_pages: []
+    expected_figures: []

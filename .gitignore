@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+.env
+
+data/chroma/
+data/*.jsonl
+data/*.pkl
+data/*.json
+
+.DS_Store
